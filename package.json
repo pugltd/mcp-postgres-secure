@@ -4,7 +4,7 @@
   "description": "A secure Model Context Protocol server for PostgreSQL with readonly, DML, and full access modes",
   "type": "module",
   "bin": {
-    "mcp-postgres-secure": "./build/index.js"
+    "mcp-postgres-secure": "build/index.js"
   },
   "files": [
     "build"
