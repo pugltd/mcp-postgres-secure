@@ -1,0 +1,47 @@
+{
+  "name": "mcp-postgres-secure",
+  "version": "0.2.1",
+  "description": "A secure Model Context Protocol server for PostgreSQL with readonly, DML, and full access modes",
+  "type": "module",
+  "bin": {
+    "mcp-postgres-secure": "./build/index.js"
+  },
+  "files": [
+    "build"
+  ],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').chmodSync('build/index.js', '755')\"",
+    "prepare": "npm run build",
+    "watch": "tsc --watch",
+    "inspector": "npx @modelcontextprotocol/inspector build/index.js"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "postgres",
+    "postgresql",
+    "database",
+    "claude",
+    "anthropic"
+  ],
+  "author": "pugltd",
+  "license": "MIT",
+  "homepage": "https://github.com/pugltd/mcp-postgres-secure#readme",
+  "bugs": {
+    "url": "https://github.com/pugltd/mcp-postgres-secure/issues"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "0.6.0",
+    "dotenv": "^16.4.7",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.24",
+    "@types/pg": "^8.10.7",
+    "typescript": "^5.3.3"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pugltd/mcp-postgres-secure.git"
+  }
+}

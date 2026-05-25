@@ -1,0 +1,63 @@
+# Smithery configuration file: https://smithery.ai/docs/config#smitheryyaml
+
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - pgHost
+      - pgUser
+      - pgPassword
+      - pgDatabase
+    properties:
+      pgHost:
+        type: string
+        description: Hostname for the PostgreSQL server
+      pgPort:
+        type: number
+        description: Port for the PostgreSQL server
+        default: 5432
+      pgUser:
+        type: string
+        description: PostgreSQL user name
+      pgPassword:
+        type: string
+        description: PostgreSQL user's password
+      pgDatabase:
+        type: string
+        description: PostgreSQL database name
+      pgAccessMode:
+        type: string
+        description: Access level - readonly, dml, or full
+        enum:
+          - readonly
+          - dml
+          - full
+        default: readonly
+      pgLockConnection:
+        type: boolean
+        description: Disable runtime connect_db when true
+        default: true
+  commandFunction:
+    |-
+    (config) => ({
+      command: 'node',
+      args: ['build/index.js'],
+      env: {
+        PG_HOST: config.pgHost,
+        PG_PORT: config.pgPort || 5432,
+        PG_USER: config.pgUser,
+        PG_PASSWORD: config.pgPassword,
+        PG_DATABASE: config.pgDatabase,
+        PG_ACCESS_MODE: config.pgAccessMode || 'readonly',
+        PG_LOCK_CONNECTION: String(config.pgLockConnection !== false)
+      }
+    })
+  exampleConfig:
+    pgHost: localhost
+    pgPort: 5432
+    pgUser: example_user
+    pgPassword: example_password
+    pgDatabase: example_db
+    pgAccessMode: readonly
+    pgLockConnection: true
