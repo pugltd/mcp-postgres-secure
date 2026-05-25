@@ -94,7 +94,7 @@ class PostgresServer {
     this.server = new Server(
       {
         name: 'mcp-postgres-secure',
-        version: '2.0.0',
+        version: '0.1.0',
       },
       {
         capabilities: {

@@ -1,6 +1,6 @@
 {
   "name": "mcp-postgres-secure",
-  "version": "0.2.1",
+  "version": "0.1.0",
   "description": "A secure Model Context Protocol server for PostgreSQL with readonly, DML, and full access modes",
   "type": "module",
   "bin": {
@@ -24,7 +24,7 @@
     "claude",
     "anthropic"
   ],
-  "author": "pugltd",
+  "author": "Pug",
   "license": "MIT",
   "homepage": "https://github.com/pugltd/mcp-postgres-secure#readme",
   "bugs": {
